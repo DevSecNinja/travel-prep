@@ -7,7 +7,8 @@
  *   other-key:
  *     - value
  *
- * Lines starting with `#` and blank lines are ignored.
+ * Lines starting with `#`, blank lines and a `---` document-start marker are
+ * ignored.
  * This is intentionally minimal — we control the source file. For anything
  * more complex, swap in `js-yaml`.
  *
@@ -23,6 +24,8 @@ export function parseYaml(text) {
   for (const rawLine of lines) {
     const line = rawLine.replace(/\s+#.*$/, ''); // strip trailing comments
     if (!line.trim() || line.trim().startsWith('#')) continue;
+    // Document-start marker, which yamlfmt adds (include_document_start).
+    if (line.trim() === '---') continue;
 
     // Top-level "key:" entry.
     const keyMatch = line.match(/^([A-Za-z0-9_-]+)\s*:\s*$/);
