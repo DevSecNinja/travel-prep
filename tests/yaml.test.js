@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { parseYaml } from '../src/yaml.js';
 
@@ -38,5 +39,20 @@ nice-to-have:
 
   it('throws on unsupported lines', () => {
     expect(() => parseYaml('foo: bar\n')).toThrow();
+  });
+
+  it('skips a document-start marker', () => {
+    expect(parseYaml(`---\nmust-have:\n  - passport\n`)).toEqual({
+      'must-have': ['passport'],
+    });
+  });
+
+  it('parses the seed file', () => {
+    const text = readFileSync('data/items.yaml', 'utf8');
+    const out = parseYaml(text);
+    expect(Object.keys(out).length).toBeGreaterThan(0);
+    for (const items of Object.values(out)) {
+      expect(items.length).toBeGreaterThan(0);
+    }
   });
 });
