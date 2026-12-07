@@ -35,14 +35,14 @@ Travel Prep is a deliberately small, framework-free Progressive Web App.
 
 ## Modules
 
-| Module           | Responsibility                                                                    |
-| ---------------- | --------------------------------------------------------------------------------- |
-| `src/main.js`    | Bootstraps the app on `DOMContentLoaded` and registers the service worker.        |
-| `src/app.js`     | All UI rendering, event handling and the suitcase animation.                      |
-| `src/i18n/`      | Modular language resources for UI strings, category labels and item labels.       |
-| `src/storage.js` | `localStorage` shape, JSON validation, and merging of YAML defaults with state.   |
-| `src/yaml.js`    | Tiny YAML parser limited to the file shape we control.                            |
-| `service-worker.js` | App-shell precache + network-first for HTML / YAML, cache-first for assets.    |
+| Module              | Responsibility                                                                  |
+| ------------------- | ------------------------------------------------------------------------------- |
+| `src/main.js`       | Bootstraps the app on `DOMContentLoaded` and registers the service worker.      |
+| `src/app.js`        | All UI rendering, event handling and the suitcase animation.                    |
+| `src/i18n/`         | Modular language resources for UI strings, category labels and item labels.     |
+| `src/storage.js`    | `localStorage` shape, JSON validation, and merging of YAML defaults with state. |
+| `src/yaml.js`       | Tiny YAML parser limited to the file shape we control.                          |
+| `service-worker.js` | App-shell precache + network-first for HTML / YAML, cache-first for assets.     |
 
 ### Why a custom YAML parser?
 
@@ -104,7 +104,7 @@ To add another language:
 - `service-worker.js` serves `src/*.js` files with a **network-first**
   strategy (falling back to cache when offline). This ensures that `main.js`
   is always re-fetched when the device is online, which is critical on iOS:
-  if `main.js` were served from cache it would register the *old* SW URL and
+  if `main.js` were served from cache it would register the _old_ SW URL and
   iOS's HTTP cache would prevent the new SW script from ever being fetched.
 - A `controllerchange` listener in `src/main.js` reloads the page when a new
   SW takes control via `clients.claim()`. This is the most reliable update
@@ -127,10 +127,10 @@ To add another language:
 
 Two workflows under `.github/workflows/`:
 
-| Workflow      | Trigger                       | Action                                           |
-| ------------- | ----------------------------- | ------------------------------------------------ |
-| `ci.yml`      | every push and PR             | `npm ci && npm test`                             |
-| `deploy.yml`  | push to `main`, manual        | tests, stamp build id, deploy to GitHub Pages    |
+| Workflow     | Trigger                | Action                                        |
+| ------------ | ---------------------- | --------------------------------------------- |
+| `ci.yml`     | every push and PR      | `npm ci && npm test`                          |
+| `deploy.yml` | push to `main`, manual | tests, stamp build id, deploy to GitHub Pages |
 
 ## Testing
 
