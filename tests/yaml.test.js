@@ -48,7 +48,7 @@ nice-to-have:
   });
 
   it('parses the seed file', () => {
-    const text = readFileSync(new URL('../data/items.yaml', import.meta.url), 'utf8');
+    const text = readFileSync('data/items.yaml', 'utf8');
     const out = parseYaml(text);
     expect(Object.keys(out).length).toBeGreaterThan(0);
     for (const items of Object.values(out)) {
