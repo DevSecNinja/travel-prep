@@ -1,5 +1,5 @@
 # renovate: datasource=github-releases depName=jdx/mise
-min_version = "2026.11.9"
+min_version = "2026.11.10"
 
 # Lint tools run by the shared lint workflow (DevSecNinja/.github
 # .github/workflows/lint.yml), pinned and Renovate-managed (mise manager).
