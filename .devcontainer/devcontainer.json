@@ -1,6 +1,6 @@
 {
   "name": "wazzup",
-  "image": "ghcr.io/devsecninja/dotfiles-devcontainer:latest@sha256:899401d2ab856f9c3e35f417d0a783d4d19c92df36787fbeaedfa4f186baa1b6",
+  "image": "ghcr.io/devsecninja/dotfiles-devcontainer:latest@sha256:551c96de57007f99144c177f2dd88c56f113aef7997077a525d6b3da22ccd5a1",
   "features": {},
   "postCreateCommand": "",
   "customizations": {}
